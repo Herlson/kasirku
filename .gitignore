@@ -1,0 +1,31 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments (venv lives outside the repo, but belt and braces)
+.venv/
+venv/
+~/.venvs/
+
+# Local database and secrets
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Hermes planning artifacts stay local — an examiner should see the project,
+# not the agent's scratch notes.
+.hermes/

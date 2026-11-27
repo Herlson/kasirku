@@ -1,0 +1,1 @@
+"""KASIRKU — aplikasi kasir warung."""
