@@ -1,0 +1,10 @@
+# Direct dependencies for KASIRKU (pins live in requirements.txt after freeze)
+fastapi
+uvicorn[standard]
+sqlalchemy
+jinja2
+itsdangerous
+bcrypt
+python-multipart
+pytest
+httpx
