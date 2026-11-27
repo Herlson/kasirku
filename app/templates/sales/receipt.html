@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Struk {{ sale.invoice_no }}{% endblock %}
+
+{% block content %}
+<div class="no-print d-flex justify-content-between align-items-center mb-3">
+  <a class="btn btn-sm btn-outline-secondary" href="/sales">← Daftar transaksi</a>
+  <div class="d-flex gap-2">
+    <button class="btn btn-sm btn-dark" onclick="window.print()">Cetak</button>
+    <a class="btn btn-sm btn-outline-dark" href="/pos">Transaksi baru</a>
+  </div>
+</div>
+
+{% if sale.status == 'void' %}
+<div class="no-print alert alert-danger">
+  Transaksi ini sudah <strong>dibatalkan (void)</strong> oleh admin. Stok sudah dikembalikan.
+</div>
+{% endif %}
+
+<div class="receipt card shadow-sm p-3">
+  <div class="text-center">
+    <div class="fw-bold">{{ STORE_NAME }}</div>
+    <div class="small">{{ STORE_ADDRESS }}</div>
+    <div class="small">{{ STORE_PHONE }}</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="d-flex justify-content-between small">
+    <span>{{ sale.invoice_no }}</span>
+    <span>{{ sale.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+  </div>
+  <div class="small">Kasir: {{ sale.cashier.name if sale.cashier else '-' }}</div>
+  <div class="rule"></div>
+
+  <table>
+    {% for item in sale.items %}
+    <tr>
+      <td colspan="2">{{ item.product.name if item.product else 'Produk #' ~ item.product_id }}</td>
+    </tr>
+    <tr>
+      <td class="small">{{ item.qty }} x {{ item.unit_price | rupiah }}</td>
+      <td class="text-end small">{{ item.line_total | rupiah }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="rule"></div>
+  <table class="small">
+    <tr>
+      <td>Subtotal</td>
+      <td class="text-end">{{ sale.subtotal | rupiah }}</td>
+    </tr>
+    {% if sale.discount_amount %}
+    <tr>
+      <td>Diskon{% if sale.discount_type == 'percent' %} ({{ sale.discount_value }}%){% endif %}</td>
+      <td class="text-end">-{{ sale.discount_amount | rupiah }}</td>
+    </tr>
+    {% endif %}
+    {% if sale.tax_amount %}
+    <tr>
+      <td>Pajak</td>
+      <td class="text-end">{{ sale.tax_amount | rupiah }}</td>
+    </tr>
+    {% endif %}
+    <tr class="fw-bold">
+      <td>TOTAL</td>
+      <td class="text-end">{{ sale.total | rupiah }}</td>
+    </tr>
+    <tr>
+      <td>Bayar ({{ sale.payment_method }})</td>
+      <td class="text-end">{{ sale.paid_amount | rupiah }}</td>
+    </tr>
+    <tr>
+      <td>Kembali</td>
+      <td class="text-end">{{ sale.change_amount | rupiah }}</td>
+    </tr>
+  </table>
+  <div class="rule"></div>
+
+  <div class="text-center small">
+    {% if sale.status == 'void' %}
+    ** TRANSAKSI DIBATALKAN **
+    {% else %}
+    Terima kasih atas kunjungan Anda
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

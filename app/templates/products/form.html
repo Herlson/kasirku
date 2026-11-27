@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Ubah Produk' if product else 'Produk Baru' }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">{{ 'Ubah produk' if product else 'Produk baru' }}</h1>
+      <a class="btn btn-sm btn-outline-secondary" href="/products">← Kembali</a>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger py-2">{{ error }}</div>
+    {% endif %}
+
+    {% set f = form if form else {} %}
+    <form class="card shadow-sm" method="post"
+          action="{{ '/products/' ~ product.id ~ '/edit' if product else '/products/new' }}">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label" for="sku">SKU</label>
+            <input class="form-control" id="sku" name="sku" required
+                   value="{{ f.sku if f.sku is defined else (product.sku if product else '') }}">
+          </div>
+          <div class="col-md-7">
+            <label class="form-label" for="name">Nama produk</label>
+            <input class="form-control" id="name" name="name" required
+                   value="{{ f.name if f.name is defined else (product.name if product else '') }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="category_id">Kategori</label>
+            <select class="form-select" id="category_id" name="category_id">
+              <option value="">— tanpa kategori —</option>
+              {% set selected = f.category_id if f.category_id is defined else (product.category_id if product else '') %}
+              {% for c in categories %}
+              <option value="{{ c.id }}" {{ 'selected' if selected|string == c.id|string }}>
+                {{ c.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="price">Harga jual</label>
+            <input class="form-control" id="price" name="price" type="number" min="0" required
+                   value="{{ f.price if f.price is defined else (product.price if product else '') }}">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="cost_price">Harga modal</label>
+            <input class="form-control" id="cost_price" name="cost_price" type="number" min="0"
+                   value="{{ f.cost_price if f.cost_price is defined else (product.cost_price if product else 0) }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="unit">Satuan</label>
+            <input class="form-control" id="unit" name="unit"
+                   value="{{ f.unit if f.unit is defined else (product.unit if product else 'pcs') }}">
+          </div>
+
+          {% if product %}
+          <div class="col-md-8">
+            <label class="form-label">Stok saat ini</label>
+            <div class="form-control-plaintext">
+              <strong>{{ product.stock }}</strong> {{ product.unit }}
+              <span class="text-muted small">
+                — ubah lewat tombol “+stok” di daftar produk agar tercatat.
+              </span>
+            </div>
+          </div>
+          {% else %}
+          <div class="col-md-4">
+            <label class="form-label" for="stock">Stok awal</label>
+            <input class="form-control" id="stock" name="stock" type="number" min="0"
+                   value="{{ f.stock if f.stock is defined else 0 }}">
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button class="btn btn-dark" type="submit">Simpan</button>
+          <a class="btn btn-outline-secondary" href="/products">Batal</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

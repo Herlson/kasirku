@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Kasir{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">Kasir</h1>
+      <form class="d-flex" method="get" action="/pos">
+        <input class="form-control form-control-sm me-2" name="q" value="{{ q }}"
+               placeholder="Cari nama / SKU" style="width: 200px">
+        <button class="btn btn-sm btn-outline-dark" type="submit">Cari</button>
+      </form>
+    </div>
+
+    {% if not products %}
+    <div class="alert alert-secondary">Tidak ada produk aktif yang cocok.</div>
+    {% endif %}
+
+    <div class="row row-cols-2 row-cols-xl-3 g-2">
+      {% for p in products %}
+      <div class="col">
+        <div class="card h-100 shadow-sm {{ 'opacity-50' if p.stock == 0 }}">
+          <div class="card-body p-2 d-flex flex-column">
+            <div class="small text-muted">{{ p.sku }}</div>
+            <div class="fw-semibold lh-sm mb-1">{{ p.name }}</div>
+            <div class="fs-6">{{ p.price | rupiah }}</div>
+            <div class="small mb-2">
+              {% if p.stock == 0 %}
+              <span class="badge text-bg-danger">habis</span>
+              {% elif p.stock <= 5 %}
+              <span class="badge text-bg-warning">sisa {{ p.stock }}</span>
+              {% else %}
+              <span class="badge text-bg-light text-muted">stok {{ p.stock }}</span>
+              {% endif %}
+            </div>
+            <form method="post" action="/pos/add" class="mt-auto">
+              <input type="hidden" name="product_id" value="{{ p.id }}">
+              <input type="hidden" name="qty" value="1">
+              <button class="btn btn-sm btn-dark w-100" type="submit"
+                      {{ 'disabled' if p.stock == 0 }}>Tambah</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Keranjang</span>
+        <span class="badge text-bg-dark">{{ item_count }} item</span>
+      </div>
+
+      {% if lines %}
+      <table class="table table-sm mb-0 align-middle">
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>
+              <div class="fw-semibold small">{{ line.product.name }}</div>
+              <div class="text-muted small">{{ line.unit_price | rupiah }}</div>
+              {% if line.stock_short %}
+              <div class="text-danger small">stok hanya {{ line.product.stock }}</div>
+              {% endif %}
+            </td>
+            <td style="width: 96px">
+              <form method="post" action="/pos/update" class="d-flex">
+                <input type="hidden" name="product_id" value="{{ line.product.id }}">
+                <input class="form-control form-control-sm text-center" type="number"
+                       name="qty" value="{{ line.qty }}" min="0" max="999">
+                <button class="btn btn-sm btn-outline-secondary ms-1" type="submit">↻</button>
+              </form>
+            </td>
+            <td class="text-end small">{{ line.line_total | rupiah }}</td>
+            <td class="text-end" style="width: 34px">
+              <form method="post" action="/pos/remove">
+                <input type="hidden" name="product_id" value="{{ line.product.id }}">
+                <button class="btn btn-sm btn-link text-danger p-0" type="submit">✕</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="card-body border-top">
+        <div class="d-flex justify-content-between fs-5 fw-semibold">
+          <span>Subtotal</span>
+          <span>{{ subtotal | rupiah }}</span>
+        </div>
+        <div class="d-grid gap-2 mt-3">
+          <a class="btn btn-dark" href="/pos/checkout">Lanjut ke pembayaran</a>
+          <form method="post" action="/pos/clear">
+            <button class="btn btn-outline-secondary w-100 btn-sm" type="submit">
+              Kosongkan keranjang
+            </button>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <div class="card-body text-muted small">
+        Keranjang kosong. Pilih produk di sebelah kiri.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

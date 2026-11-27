@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Pembayaran{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h4 mb-3">Pembayaran</h1>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    {% if has_problem %}
+    <div class="alert alert-warning">
+      Ada item yang melebihi stok. Kembali ke kasir dan sesuaikan jumlahnya.
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold">Rincian</div>
+      <table class="table table-sm mb-0">
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ line.product.name }}</td>
+            <td class="text-end text-muted">{{ line.qty }} × {{ line.unit_price | rupiah }}</td>
+            <td class="text-end">{{ line.line_total | rupiah }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot class="table-light">
+          <tr class="fw-semibold">
+            <td colspan="2">Subtotal</td>
+            <td class="text-end">{{ subtotal | rupiah }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <form method="post" action="/pos/checkout" class="card shadow-sm">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="paid">Uang dibayar (Rp)</label>
+            <input class="form-control" id="paid" name="paid" type="number" min="0"
+                   value="{{ form.paid or suggested_paid }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="payment_method">Metode</label>
+            <select class="form-select" id="payment_method" name="payment_method">
+              {% set method = form.payment_method or 'cash' %}
+              <option value="cash" {{ 'selected' if method == 'cash' }}>Tunai</option>
+              <option value="qris" {{ 'selected' if method == 'qris' }}>QRIS</option>
+              <option value="transfer" {{ 'selected' if method == 'transfer' }}>Transfer</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="discount_type">Jenis diskon</label>
+            {% set dtype = form.discount_type or '' %}
+            <select class="form-select" id="discount_type" name="discount_type">
+              <option value="" {{ 'selected' if dtype == '' }}>Tanpa diskon</option>
+              <option value="percent" {{ 'selected' if dtype == 'percent' }}>Persen (%)</option>
+              <option value="nominal" {{ 'selected' if dtype == 'nominal' }}>Nominal (Rp)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="discount_value">Nilai diskon</label>
+            <input class="form-control" id="discount_value" name="discount_value"
+                   type="number" min="0" value="{{ form.discount_value or 0 }}">
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button class="btn btn-dark" type="submit">Bayar &amp; cetak struk</button>
+          <a class="btn btn-outline-secondary" href="/pos">Kembali</a>
+        </div>
+        <p class="text-muted small mt-3 mb-0">
+          Diskon dihitung dari subtotal. Pembayaran kurang dari total akan ditolak.
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

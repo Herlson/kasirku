@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Transaksi{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Transaksi</h1>
+
+<form class="row g-2 align-items-end mb-3" method="get" action="/sales">
+  <div class="col-auto">
+    <label class="form-label small mb-1" for="date_str">Tanggal</label>
+    <input class="form-control form-control-sm" type="date" id="date_str"
+           name="date_str" value="{{ day }}">
+  </div>
+  <div class="col-auto">
+    <label class="form-label small mb-1" for="status">Status</label>
+    {% set s = status %}
+    <select class="form-select form-select-sm" id="status" name="status">
+      <option value="" {{ 'selected' if s == '' }}>Semua</option>
+      <option value="paid" {{ 'selected' if s == 'paid' }}>Lunas</option>
+      <option value="void" {{ 'selected' if s == 'void' }}>Void</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-sm btn-dark" type="submit">Tampilkan</button>
+  </div>
+  <div class="col-auto ms-auto">
+    <span class="text-muted small">Omzet (lunas): <strong>{{ omzet | rupiah }}</strong></span>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  {% if sales %}
+  <table class="table table-sm table-hover mb-0 align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Invoice</th><th>Waktu</th><th>Kasir</th>
+        <th class="text-end">Item</th><th class="text-end">Total</th>
+        <th>Metode</th><th>Status</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sales %}
+      <tr class="{{ 'text-decoration-line-through text-muted' if s.status == 'void' }}">
+        <td class="font-monospace small">{{ s.invoice_no }}</td>
+        <td class="small">{{ s.created_at.strftime('%H:%M') }}</td>
+        <td class="small">{{ s.cashier.name if s.cashier else '-' }}</td>
+        <td class="text-end">{{ s.items | sum(attribute='qty') }}</td>
+        <td class="text-end">{{ s.total | rupiah }}</td>
+        <td class="small">{{ s.payment_method }}</td>
+        <td>
+          {% if s.status == 'void' %}
+          <span class="badge text-bg-secondary">void</span>
+          {% else %}
+          <span class="badge text-bg-success">lunas</span>
+          {% endif %}
+        </td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-link p-0" href="/sales/{{ s.id }}/receipt">Struk</a>
+          {% if user.role == 'admin' and s.status == 'paid' %}
+          <form method="post" action="/sales/{{ s.id }}/void?back=/sales?date_str={{ day }}"
+                class="d-inline">
+            <button class="btn btn-sm btn-link text-danger p-0 ms-2" type="submit"
+                    onclick="return confirm('Batalkan transaksi {{ s.invoice_no }}? Stok akan dikembalikan.')">
+              Void
+            </button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="card-body text-muted small">Tidak ada transaksi pada tanggal ini.</div>
+  {% endif %}
+</div>
+{% endblock %}

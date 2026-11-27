@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from app import config
 from app.db import init_db
 from app.deps import AuthRequired
-from app.routers import auth, dashboard
+from app.routers import auth, dashboard, pos, products, sales
 
 config.load_dotenv_if_present()
 
@@ -42,6 +42,9 @@ async def _auth_required_handler(_request: Request, _exc: AuthRequired) -> Redir
 
 app.include_router(auth.router)
 app.include_router(dashboard.router)
+app.include_router(pos.router)
+app.include_router(products.router)
+app.include_router(sales.router)
 
 
 @app.get("/health")

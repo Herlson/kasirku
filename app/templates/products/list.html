@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Produk{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Produk</h1>
+
+{% if error %}
+<div class="alert alert-danger py-2">{{ error }}</div>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <form class="d-flex" method="get" action="/products">
+    <input class="form-control form-control-sm me-2" name="q" value="{{ q }}"
+           placeholder="Cari nama / SKU" style="width: 220px">
+    <button class="btn btn-sm btn-outline-dark" type="submit">Cari</button>
+  </form>
+  <a class="btn btn-sm btn-dark" href="/products/new">+ Produk baru</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <table class="table table-sm table-hover mb-0 align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>SKU</th><th>Nama</th><th>Kategori</th>
+        <th class="text-end">Harga</th><th class="text-end">Modal</th>
+        <th class="text-end">Stok</th><th>Status</th><th class="text-end">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr class="{{ 'opacity-50' if not p.is_active }}">
+        <td class="font-monospace small">{{ p.sku }}</td>
+        <td>{{ p.name }}</td>
+        <td class="small text-muted">{{ p.category.name if p.category else '-' }}</td>
+        <td class="text-end">{{ p.price | rupiah }}</td>
+        <td class="text-end text-muted">{{ p.cost_price | rupiah }}</td>
+        <td class="text-end">
+          {% if p.stock == 0 %}
+          <span class="badge text-bg-danger">{{ p.stock }}</span>
+          {% elif p.stock <= 5 %}
+          <span class="badge text-bg-warning">{{ p.stock }}</span>
+          {% else %}
+          {{ p.stock }}
+          {% endif %}
+        </td>
+        <td>
+          {% if p.is_active %}
+          <span class="badge text-bg-success">aktif</span>
+          {% else %}
+          <span class="badge text-bg-secondary">nonaktif</span>
+          {% endif %}
+        </td>
+        <td class="text-end text-nowrap">
+          <form method="post" action="/products/{{ p.id }}/restock" class="d-inline-flex"
+                style="width: 128px">
+            <input class="form-control form-control-sm" type="number" name="qty"
+                   min="1" placeholder="+stok" required>
+            <button class="btn btn-sm btn-outline-dark ms-1" type="submit">+</button>
+          </form>
+          <a class="btn btn-sm btn-link p-0 ms-2" href="/products/{{ p.id }}/edit">Ubah</a>
+          <form method="post" action="/products/{{ p.id }}/toggle" class="d-inline">
+            <button class="btn btn-sm btn-link p-0 ms-2 text-{{ 'danger' if p.is_active else 'success' }}"
+                    type="submit">{{ 'Nonaktifkan' if p.is_active else 'Aktifkan' }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="text-muted small p-3">Belum ada produk.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h6">Tambah kategori</h2>
+    <form class="d-flex" method="post" action="/categories">
+      <input class="form-control form-control-sm me-2" name="name"
+             placeholder="Nama kategori" style="max-width: 260px" required>
+      <button class="btn btn-sm btn-outline-dark" type="submit">Simpan</button>
+    </form>
+    <p class="text-muted small mb-0 mt-2">
+      Stok tidak bisa diubah langsung dari form produk — gunakan tombol +stok
+      agar setiap perubahan tercatat di riwayat stok.
+    </p>
+  </div>
+</div>
+{% endblock %}

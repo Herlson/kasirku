@@ -14,6 +14,13 @@ from app.config import SECRET_KEY, SESSION_MAX_AGE
 
 _serializer = URLSafeTimedSerializer(SECRET_KEY, salt="kasirku-session")
 
+# A separate serializer for the cart cookie. Distinct salts mean a cart token
+# can never be replayed as a session token (or vice versa) even though both are
+# signed with the same key.
+_cart_serializer = URLSafeTimedSerializer(SECRET_KEY, salt="kasirku-cart")
+
+CART_COOKIE = "kasirku_cart"
+
 # bcrypt silently truncates input beyond 72 bytes; reject instead of truncating
 # so two different passwords can never hash to the same value.
 BCRYPT_MAX_BYTES = 72
@@ -47,3 +54,30 @@ def decode_session(token: str, max_age: int = SESSION_MAX_AGE) -> dict | None:
     except (BadSignature, SignatureExpired):
         return None
     return payload if isinstance(payload, dict) else None
+
+
+def encode_cart(items: list[dict]) -> str:
+    return _cart_serializer.dumps(items)
+
+
+def decode_cart(token: str, max_age: int = SESSION_MAX_AGE) -> list[dict]:
+    """Return the cart, or an empty list if the cookie is missing/tampered.
+
+    A tampered cart is silently discarded rather than reported: the cart is
+    convenience state, and the authoritative stock check happens at checkout.
+    """
+    try:
+        payload = _cart_serializer.loads(token, max_age=max_age)
+    except (BadSignature, SignatureExpired):
+        return []
+    if not isinstance(payload, list):
+        return []
+    clean: list[dict] = []
+    for entry in payload:
+        if not isinstance(entry, dict):
+            continue
+        product_id = entry.get("product_id")
+        qty = entry.get("qty")
+        if isinstance(product_id, int) and isinstance(qty, int) and qty > 0:
+            clean.append({"product_id": product_id, "qty": qty})
+    return clean
