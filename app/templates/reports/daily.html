@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Laporan Harian{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h4 mb-0">Laporan Harian</h1>
+  <form class="d-flex align-items-end gap-2" method="get" action="/reports/daily">
+    <div>
+      <label class="form-label small mb-1" for="date_str">Tanggal</label>
+      <input class="form-control form-control-sm" type="date" id="date_str"
+             name="date_str" value="{{ day }}">
+    </div>
+    <button class="btn btn-sm btn-dark" type="submit">Tampilkan</button>
+    <a class="btn btn-sm btn-outline-dark"
+       href="/reports/daily.csv?date_str={{ day }}">Unduh CSV</a>
+  </form>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-uppercase">Omzet</div>
+      <div class="fs-4 fw-semibold">{{ report.omzet | rupiah }}</div>
+      <div class="small text-muted">{{ report.count }} transaksi</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-uppercase">Laba kotor</div>
+      <div class="fs-4 fw-semibold">{{ report.gross_profit | rupiah }}</div>
+      <div class="small text-muted">modal sudah diperhitungkan</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-uppercase">Item terjual</div>
+      <div class="fs-4 fw-semibold">{{ report.items_sold }}</div>
+      <div class="small text-muted">rata-rata {{ report.avg_basket | rupiah }}/transaksi</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-uppercase">Diskon</div>
+      <div class="fs-4 fw-semibold">{{ report.discount_total | rupiah }}</div>
+      <div class="small text-muted">
+        {{ report.voided_count }} transaksi void (tidak dihitung)
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Produk terlaris</div>
+      {% if report.top_products %}
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr><th>Produk</th><th class="text-end">Qty</th><th class="text-end">Omzet</th></tr>
+        </thead>
+        <tbody>
+          {% for row in report.top_products %}
+          <tr>
+            <td>{{ row.name }}</td>
+            <td class="text-end">{{ row.qty }}</td>
+            <td class="text-end">{{ row.revenue | rupiah }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="card-body text-muted small">Belum ada penjualan.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Metode pembayaran</div>
+      {% if report.payments %}
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr><th>Metode</th><th class="text-end">Nilai</th></tr>
+        </thead>
+        <tbody>
+          {% for method, amount in report.payments.items() %}
+          <tr>
+            <td>{{ method }}</td>
+            <td class="text-end">{{ amount | rupiah }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="card-body text-muted small">Belum ada pembayaran.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-3">
+  <div class="card-header bg-white fw-semibold">Transaksi lunas</div>
+  {% if report.sales %}
+  <table class="table table-sm mb-0">
+    <thead class="table-light">
+      <tr><th>Invoice</th><th>Waktu</th><th>Kasir</th>
+          <th class="text-end">Subtotal</th><th class="text-end">Diskon</th>
+          <th class="text-end">Total</th></tr>
+    </thead>
+    <tbody>
+      {% for s in report.sales %}
+      <tr>
+        <td class="font-monospace small">
+          <a href="/sales/{{ s.id }}/receipt">{{ s.invoice_no }}</a>
+        </td>
+        <td class="small">{{ s.created_at.strftime('%H:%M') }}</td>
+        <td class="small">{{ s.cashier.name if s.cashier else '-' }}</td>
+        <td class="text-end">{{ s.subtotal | rupiah }}</td>
+        <td class="text-end">{{ s.discount_amount | rupiah }}</td>
+        <td class="text-end">{{ s.total | rupiah }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="card-body text-muted small">Tidak ada transaksi lunas pada tanggal ini.</div>
+  {% endif %}
+</div>
+{% endblock %}
