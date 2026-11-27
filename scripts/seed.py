@@ -18,7 +18,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.config import TAX_BASIS_POINTS  # noqa: E402
 from app.db import SessionLocal, engine, init_db  # noqa: E402
 from app.models import (  # noqa: E402
     Base,
@@ -30,6 +29,7 @@ from app.models import (  # noqa: E402
     User,
 )
 from app.security import hash_password  # noqa: E402
+from app.services.pricing import calculate_total, round_up_to  # noqa: E402
 
 # (sku, name, category, price, cost_price, stock, unit)
 PRODUCTS = [
@@ -49,31 +49,6 @@ PRODUCTS = [
     ("RMT-004", "Beras 1 kg", "Kebutuhan Rumah", 15000, 13000, 40, "kg"),
     ("RMT-005", "Gas LPG 3 kg", "Kebutuhan Rumah", 22000, 19000, 10, "tabung"),
 ]
-
-
-def round_up_to(value: int, step: int = 5000) -> int:
-    """Cash tendered is rounded up to a convenient note size."""
-    return ((value + step - 1) // step) * step
-
-
-def calculate_discount(
-    subtotal: int, discount: tuple[str, int] | None
-) -> int:
-    """Return the discount amount in Rupiah (BR-4).
-
-    Percentage discounts round half-up to the nearest Rupiah using integer
-    arithmetic only.
-    """
-    if not discount:
-        return 0
-    kind, value = discount
-    if kind == "percent":
-        if value <= 0:
-            return 0
-        amount = (subtotal * value + 50) // 100  # half-up, no floats
-    else:
-        amount = value
-    return max(0, min(amount, subtotal))  # clamp: never exceed the subtotal
 
 
 def add_sale(
@@ -108,10 +83,7 @@ def add_sale(
             )
         )
 
-    discount_amount = calculate_discount(subtotal, discount)
-    taxed_base = subtotal - discount_amount
-    tax_amount = taxed_base * TAX_BASIS_POINTS // 10_000
-    total = taxed_base + tax_amount
+    discount_amount, tax_amount, total = calculate_total(subtotal, discount)
 
     sale.subtotal = subtotal
     sale.discount_type = discount[0] if discount else None
