@@ -6,5 +6,8 @@ jinja2
 itsdangerous
 bcrypt
 python-multipart
+
+# httpx2, not httpx: Starlette's TestClient warns on the httpx path and the
+# warning is the library telling us the old transport is going away.
+httpx2
 pytest
-httpx
