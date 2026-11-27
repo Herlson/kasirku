@@ -1,0 +1,32 @@
+/* Small additions on top of Bootstrap. Print rules for the receipt live here
+   so the struk does not depend on which browser is used. */
+
+.receipt {
+  max-width: 380px;
+  margin: 0 auto;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.receipt table {
+  width: 100%;
+}
+
+.receipt .rule {
+  border-top: 1px dashed #000;
+  margin: 6px 0;
+}
+
+@media print {
+  .navbar,
+  .no-print,
+  .container > .d-flex {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .receipt {
+    max-width: none;
+  }
+}

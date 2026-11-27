@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Dashboard</h1>
+  <span class="text-muted small">{{ today }}</span>
+</div>
+
+<div class="row g-3 mb-4">
+  {% if user.role == 'admin' %}
+  <div class="col-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small text-uppercase">Omzet hari ini</div>
+        <div class="fs-4 fw-semibold">{{ omzet_today | rupiah }}</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="col-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small text-uppercase">Transaksi hari ini</div>
+        <div class="fs-4 fw-semibold">{{ transaksi_today }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small text-uppercase">Item terjual</div>
+        <div class="fs-4 fw-semibold">{{ items_today }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small text-uppercase">Produk aktif</div>
+        <div class="fs-4 fw-semibold">{{ produk_aktif }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">
+        Stok menipis (≤ {{ low_stock_threshold }})
+      </div>
+      {% if low_stock %}
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr><th>SKU</th><th>Produk</th><th class="text-end">Stok</th></tr>
+        </thead>
+        <tbody>
+          {% for p in low_stock %}
+          <tr>
+            <td class="text-muted small">{{ p.sku }}</td>
+            <td>{{ p.name }}</td>
+            <td class="text-end">
+              <span class="badge text-bg-{{ 'danger' if p.stock == 0 else 'warning' }}">
+                {{ p.stock }} {{ p.unit }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="card-body text-muted small">Semua stok aman.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">Transaksi terakhir</div>
+      {% if recent %}
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr><th>Invoice</th><th>Waktu</th><th class="text-end">Total</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for s in recent %}
+          <tr>
+            <td class="font-monospace small">{{ s.invoice_no }}</td>
+            <td class="small">{{ s.created_at.strftime('%d/%m %H:%M') }}</td>
+            <td class="text-end">{{ s.total | rupiah }}</td>
+            <td>
+              {% if s.status == 'void' %}
+              <span class="badge text-bg-secondary">void</span>
+              {% else %}
+              <span class="badge text-bg-success">lunas</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="card-body text-muted small">Belum ada transaksi.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

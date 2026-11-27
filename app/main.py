@@ -8,30 +8,16 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from app import config
 from app.db import init_db
+from app.deps import AuthRequired
+from app.routers import auth, dashboard
 
 config.load_dotenv_if_present()
-
-templates = Jinja2Templates(directory=str(config.BASE_DIR / "app" / "templates"))
-
-
-def rupiah(value: int | float | None) -> str:
-    """Format an integer Rupiah amount as 'Rp 12.500'."""
-    if value is None:
-        return "Rp 0"
-    return "Rp {:,}".format(int(value)).replace(",", ".")
-
-
-templates.env.filters["rupiah"] = rupiah
-templates.env.globals["STORE_NAME"] = config.STORE_NAME
-templates.env.globals["STORE_ADDRESS"] = config.STORE_ADDRESS
-templates.env.globals["STORE_PHONE"] = config.STORE_PHONE
 
 
 @asynccontextmanager
@@ -46,6 +32,16 @@ app.mount(
     StaticFiles(directory=str(config.BASE_DIR / "app" / "static")),
     name="static",
 )
+
+
+@app.exception_handler(AuthRequired)
+async def _auth_required_handler(_request: Request, _exc: AuthRequired) -> RedirectResponse:
+    """Anonymous request to a protected route → login page, not a 500."""
+    return RedirectResponse(url="/login", status_code=303)
+
+
+app.include_router(auth.router)
+app.include_router(dashboard.router)
 
 
 @app.get("/health")
