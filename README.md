@@ -253,6 +253,19 @@ tests/             # 120 pengujian pytest
 docs/              # user story, UML, laporan
 ```
 
+## Dokumentasi
+
+| Berkas | Isi |
+|---|---|
+| [`docs/user-stories.md`](docs/user-stories.md) | 7 user story dengan kriteria penerimaan, rute, dan berkas uji |
+| [`docs/uml/`](docs/uml/) | ERD, class, use case, activity, dan sequence diagram (Mermaid) |
+| [`docs/laporan/`](docs/laporan/) | Laporan Bab 1-5 + daftar pustaka (Markdown) |
+| [`docs/laporan/kasirku-laporan.docx`](docs/laporan/kasirku-laporan.docx) | Laporan siap cetak (Word) |
+
+Diagram pada berkas Markdown memakai Mermaid, sehingga langsung tampil di
+GitHub tanpa perkakas tambahan. Versi gambar dari diagram yang sama tertanam di
+dalam laporan `.docx`.
+
 ## Batasan yang diketahui
 
 Ditulis terbuka agar jelas ini keputusan sadar, bukan kekurangan yang
