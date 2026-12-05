@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-08 Transaksi</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-08 · Daftar transaksi</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span>Kasir</span>
+      <span class="on">Transaksi</span>
+      <span>Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Pemilik Warung <span class="badge">admin</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main>
+    <h1>Transaksi</h1>
+
+    <div class="head" style="margin-bottom: 12px;">
+      <div style="display: flex; gap: 10px; align-items: flex-end;">
+        <div>
+          <span class="lbl">Tanggal</span>
+          <div class="field" style="width: 150px; min-height: 27px; font-size: 11.5px;">2026-12-05</div>
+        </div>
+        <div>
+          <span class="lbl">Status</span>
+          <div class="field sel" style="width: 110px; min-height: 27px; font-size: 11.5px;">Semua</div>
+        </div>
+        <div class="btn btn-sm" style="margin-bottom: 1px;">Tampilkan</div>
+      </div>
+      <div style="font-size: 11.5px; color: #666;">Omzet (lunas): <b>Rp 113.350</b></div>
+    </div>
+
+    <div class="card">
+      <table class="wf">
+        <thead>
+          <tr>
+            <th>Invoice</th><th>Waktu</th><th>Kasir</th><th class="num">Item</th>
+            <th class="num">Total</th><th>Metode</th><th>Status</th><th class="num"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono" style="font-size: 11px;">INV-20261205-0004</td>
+            <td style="font-size: 11.5px;">14:22</td>
+            <td style="font-size: 11.5px;">Siti</td>
+            <td class="num">6</td>
+            <td class="num">Rp 23.850</td>
+            <td style="font-size: 11.5px;">cash</td>
+            <td><span class="badge badge-ok">lunas</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <span class="link">Struk</span>
+                <span class="link danger">Void</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size: 11px;">INV-20261205-0003</td>
+            <td style="font-size: 11.5px;">12:41</td>
+            <td style="font-size: 11.5px;">Siti</td>
+            <td class="num">9</td>
+            <td class="num">Rp 43.000</td>
+            <td style="font-size: 11.5px;">qris</td>
+            <td><span class="badge badge-ok">lunas</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <span class="link">Struk</span>
+                <span class="link danger">Void</span>
+              </div>
+            </td>
+          </tr>
+          <tr class="void-row">
+            <td class="mono" style="font-size: 11px;">INV-20261205-0002</td>
+            <td style="font-size: 11.5px;">11:05</td>
+            <td style="font-size: 11.5px;">Siti</td>
+            <td class="num">3</td>
+            <td class="num">Rp 12.000</td>
+            <td style="font-size: 11.5px;">cash</td>
+            <td><span class="badge badge-off">void</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <span class="link">Struk</span>
+                <span class="link" style="color: #bbb; text-decoration: none;">Void</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size: 11px;">INV-20261205-0001</td>
+            <td style="font-size: 11.5px;">09:12</td>
+            <td style="font-size: 11.5px;">Pemilik Warung</td>
+            <td class="num">7</td>
+            <td class="num">Rp 46.500</td>
+            <td style="font-size: 11.5px;">transfer</td>
+            <td><span class="badge badge-ok">lunas</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <span class="link">Struk</span>
+                <span class="link danger">Void</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Hak akses:</b> tombol Void hanya muncul untuk admin dan hanya pada baris
+      berstatus lunas; klik Void memicu dialog konfirmasi "Batalkan transaksi …?
+      Stok akan dikembalikan." Baris void tampil dicoret dan tidak dihitung ke omzet.
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

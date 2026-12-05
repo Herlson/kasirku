@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-05 Struk</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-05 · Struk (cetak ulang)</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span class="on">Kasir</span>
+      <span>Transaksi</span>
+      <span>Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Siti <span class="badge">kasir</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main class="narrow">
+
+    <div class="head" style="width: 700px; margin: 0 auto 16px;">
+      <div class="btn btn-sm btn-ghost">← Daftar transaksi</div>
+      <div class="btn-row">
+        <div class="btn btn-sm btn-primary">Cetak</div>
+        <div class="btn btn-sm">Transaksi baru</div>
+      </div>
+    </div>
+
+    <div class="receipt">
+      <div class="ctr">
+        <div style="font-weight: 700;">Warung Berkah Jaya</div>
+        <div>Jl. Merdeka No. 17, Bandung</div>
+        <div>0812-0000-0000</div>
+      </div>
+
+      <div class="rule"></div>
+
+      <table>
+        <tr><td>INV-20261205-0004</td><td style="text-align: right;">05/12/2026 14:22</td></tr>
+      </table>
+      <div>Kasir: Siti</div>
+
+      <div class="rule"></div>
+
+      <table>
+        <tr><td colspan="2">Indomie Goreng</td></tr>
+        <tr><td>3 x Rp 3.500</td><td style="text-align: right;">Rp 10.500</td></tr>
+        <tr><td colspan="2">Roti Sobek Coklat</td></tr>
+        <tr><td>1 x Rp 12.000</td><td style="text-align: right;">Rp 12.000</td></tr>
+        <tr><td colspan="2">Kopi Kapal Api Sachet</td></tr>
+        <tr><td>2 x Rp 2.000</td><td style="text-align: right;">Rp 4.000</td></tr>
+      </table>
+
+      <div class="rule"></div>
+
+      <table>
+        <tr><td>Subtotal</td><td style="text-align: right;">Rp 26.500</td></tr>
+        <tr><td>Diskon (10%)</td><td style="text-align: right;">-Rp 2.650</td></tr>
+        <tr style="font-weight: 700;"><td>TOTAL</td><td style="text-align: right;">Rp 23.850</td></tr>
+        <tr><td>Bayar (cash)</td><td style="text-align: right;">Rp 50.000</td></tr>
+        <tr><td>Kembali</td><td style="text-align: right;">Rp 26.150</td></tr>
+      </table>
+
+      <div class="rule"></div>
+
+      <div class="ctr">Terima kasih atas kunjungan Anda</div>
+    </div>
+
+    <div class="note" style="width: 700px; margin: 14px auto 0;">
+      <b>Lebar struk 380 px</b>, font monospace, garis putus-putus — meniru kertas
+      thermal. Tombol Cetak memakai <b>window.print()</b> + aturan @media print
+      yang menyembunyikan navigasi. Struk bisa dibuka ulang dari nomor invoice.
+    </div>
+
+    <div class="note" style="width: 700px; margin: 8px auto 0;">
+      <b>Keadaan void:</b> muncul kotak merah "Transaksi ini sudah dibatalkan (void)"
+      di atas struk, dan footer berganti menjadi <b>** TRANSAKSI DIBATALKAN **</b>.
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

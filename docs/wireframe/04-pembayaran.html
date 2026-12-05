@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-04 Pembayaran</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-04 · Pembayaran (checkout)</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span class="on">Kasir</span>
+      <span>Transaksi</span>
+      <span>Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Siti <span class="badge">kasir</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main class="narrow">
+    <div style="width: 720px; margin: 0 auto;">
+
+      <div class="head">
+        <h1 class="inline">Pembayaran</h1>
+        <span class="meta">3 baris · 6 item</span>
+      </div>
+
+      <div class="alert-err" style="margin-bottom: 10px;">Uang dibayar kurang dari total transaksi.</div>
+
+      <div class="alert-warn">Ada item yang melebihi stok. Kembali ke kasir dan sesuaikan jumlahnya.</div>
+
+      <div class="card" style="margin-bottom: 12px;">
+        <div class="card-head"><span>Rincian</span></div>
+        <table class="wf">
+          <tbody>
+            <tr>
+              <td>Indomie Goreng</td>
+              <td class="num" style="color: #888;">3 × Rp 3.500</td>
+              <td class="num" style="width: 110px;">Rp 10.500</td>
+            </tr>
+            <tr>
+              <td>Roti Sobek Coklat</td>
+              <td class="num" style="color: #888;">1 × Rp 12.000</td>
+              <td class="num">Rp 12.000</td>
+            </tr>
+            <tr>
+              <td>Kopi Kapal Api Sachet</td>
+              <td class="num" style="color: #888;">2 × Rp 2.000</td>
+              <td class="num">Rp 4.000</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Subtotal</td><td class="num">Rp 26.500</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+
+          <div class="grid g2" style="margin-bottom: 12px;">
+            <div>
+              <span class="lbl">Uang dibayar (Rp)</span>
+              <div class="field" style="justify-content: flex-end;">50000</div>
+            </div>
+            <div>
+              <span class="lbl">Metode</span>
+              <div class="field sel">Tunai</div>
+            </div>
+          </div>
+
+          <div class="grid g2" style="grid-template-columns: 4fr 4fr 4fr;">
+            <div>
+              <span class="lbl">Jenis diskon</span>
+              <div class="field sel">Tanpa diskon</div>
+            </div>
+            <div>
+              <span class="lbl">Nilai diskon</span>
+              <div class="field right">0</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 18px;">
+            <div class="btn btn-primary">Bayar &amp; cetak struk</div>
+            <div class="btn btn-ghost">Kembali</div>
+          </div>
+
+          <div class="help">Diskon dihitung dari subtotal. Pembayaran kurang dari total akan ditolak.</div>
+
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Setelah bayar:</b> POST /pos/checkout → redirect ke /sales/{id}/receipt,
+        keranjang dikosongkan, stok berkurang dan tercatat di mutasi stok.
+        Kedua kotak peringatan di atas adalah kondisi galat, bukan tampilan normal.
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

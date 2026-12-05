@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-06 Produk</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-06 · Daftar produk (admin)</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span>Kasir</span>
+      <span>Transaksi</span>
+      <span class="on">Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Pemilik Warung <span class="badge">admin</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main>
+    <h1>Produk</h1>
+
+    <div class="head" style="margin-bottom: 12px;">
+      <div style="display: flex; gap: 6px;">
+        <div class="field ph" style="width: 220px; min-height: 27px; font-size: 11.5px;">Cari nama / SKU</div>
+        <div class="btn btn-sm">Cari</div>
+      </div>
+      <div class="btn btn-sm btn-primary">+ Produk baru</div>
+    </div>
+
+    <div class="card" style="margin-bottom: 12px;">
+      <table class="wf">
+        <thead>
+          <tr>
+            <th>SKU</th><th>Nama</th><th>Kategori</th>
+            <th class="num">Harga</th><th class="num">Modal</th><th class="num">Stok</th>
+            <th>Status</th><th class="num">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono" style="font-size: 11px;">MKN-001</td>
+            <td>Indomie Goreng</td>
+            <td style="color: #888; font-size: 11.5px;">Makanan</td>
+            <td class="num">Rp 3.500</td>
+            <td class="num" style="color: #888;">Rp 3.000</td>
+            <td class="num">37</td>
+            <td><span class="badge badge-ok">aktif</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <div class="field" style="width: 58px; min-height: 22px; padding: 1px 5px; font-size: 10.5px; color: #aaa;">+stok</div>
+                <div class="btn btn-sm" style="padding: 1px 6px;">+</div>
+                <span class="link">Ubah</span>
+                <span class="link danger">Nonaktifkan</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size: 11px;">MNM-001</td>
+            <td>Air Mineral Galon</td>
+            <td style="color: #888; font-size: 11.5px;">Minuman</td>
+            <td class="num">Rp 20.000</td>
+            <td class="num" style="color: #888;">Rp 17.000</td>
+            <td class="num"><span class="badge badge-warn">2</span></td>
+            <td><span class="badge badge-ok">aktif</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <div class="field" style="width: 58px; min-height: 22px; padding: 1px 5px; font-size: 10.5px; color: #aaa;">+stok</div>
+                <div class="btn btn-sm" style="padding: 1px 6px;">+</div>
+                <span class="link">Ubah</span>
+                <span class="link danger">Nonaktifkan</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mono" style="font-size: 11px;">RMT-004</td>
+            <td>Beras 1 kg</td>
+            <td style="color: #888; font-size: 11.5px;">Kebutuhan rumah</td>
+            <td class="num">Rp 15.000</td>
+            <td class="num" style="color: #888;">Rp 13.000</td>
+            <td class="num"><span class="badge badge-danger">0</span></td>
+            <td><span class="badge badge-ok">aktif</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <div class="field" style="width: 58px; min-height: 22px; padding: 1px 5px; font-size: 10.5px; color: #aaa;">+stok</div>
+                <div class="btn btn-sm" style="padding: 1px 6px;">+</div>
+                <span class="link">Ubah</span>
+                <span class="link danger">Nonaktifkan</span>
+              </div>
+            </td>
+          </tr>
+          <tr style="opacity: .55;">
+            <td class="mono" style="font-size: 11px;">MNM-009</td>
+            <td>Susu UHT 1 L</td>
+            <td style="color: #888; font-size: 11.5px;">Minuman</td>
+            <td class="num">Rp 18.000</td>
+            <td class="num" style="color: #888;">Rp 15.500</td>
+            <td class="num">0</td>
+            <td><span class="badge badge-off">nonaktif</span></td>
+            <td class="num">
+              <div class="act" style="justify-content: flex-end;">
+                <div class="field" style="width: 58px; min-height: 22px; padding: 1px 5px; font-size: 10.5px; color: #aaa;">+stok</div>
+                <div class="btn btn-sm" style="padding: 1px 6px;">+</div>
+                <span class="link">Ubah</span>
+                <span class="link">Aktifkan</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div style="font-weight: 600; font-size: 12.5px; margin-bottom: 8px;">Tambah kategori</div>
+        <div style="display: flex; gap: 6px;">
+          <div class="field ph" style="width: 260px; min-height: 27px; font-size: 11.5px;">Nama kategori</div>
+          <div class="btn btn-sm">Simpan</div>
+        </div>
+        <div class="help">Stok tidak bisa diubah langsung dari form produk — gunakan tombol +stok agar setiap perubahan tercatat di riwayat stok.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Kolom Aksi memuat 3 aksi berbeda:</b> +stok (POST /products/{id}/restock,
+      mencatat mutasi stok), Ubah (form edit), Nonaktifkan/Aktifkan (toggle
+      tanpa menghapus data).
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

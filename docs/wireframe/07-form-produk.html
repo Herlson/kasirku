@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-07 Form Produk</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-07 · Form produk (baru / ubah)</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span>Kasir</span>
+      <span>Transaksi</span>
+      <span class="on">Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Pemilik Warung <span class="badge">admin</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main class="narrow">
+    <div style="width: 720px; margin: 0 auto;">
+
+      <div class="head">
+        <h1 class="inline">Produk baru</h1>
+        <div class="btn btn-sm btn-ghost">← Kembali</div>
+      </div>
+
+      <div class="alert-err">SKU sudah dipakai produk lain.</div>
+
+      <div class="card">
+        <div class="card-body">
+
+          <div class="grid" style="grid-template-columns: 5fr 7fr; margin-bottom: 12px;">
+            <div>
+              <span class="lbl">SKU</span>
+              <div class="field mono">MKN-006</div>
+            </div>
+            <div>
+              <span class="lbl">Nama produk</span>
+              <div class="field">Mie Ayam Instan</div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-columns: 6fr 3fr 3fr; margin-bottom: 12px;">
+            <div>
+              <span class="lbl">Kategori</span>
+              <div class="field sel">Makanan</div>
+            </div>
+            <div>
+              <span class="lbl">Harga jual</span>
+              <div class="field right">4500</div>
+            </div>
+            <div>
+              <span class="lbl">Harga modal</span>
+              <div class="field right">3800</div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-columns: 4fr 4fr 4fr;">
+            <div>
+              <span class="lbl">Satuan</span>
+              <div class="field">pcs</div>
+            </div>
+            <div>
+              <span class="lbl">Stok awal</span>
+              <div class="field right">0</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="border: 1px dashed #bbb; border-radius: 3px; padding: 7px 9px; margin-top: 14px; font-size: 11.5px; color: #666;">
+            <b>Mode ubah:</b> kolom "Stok awal" diganti teks baca-saja
+            "Stok saat ini <b>37</b> pcs — ubah lewat tombol +stok di daftar produk".
+          </div>
+
+          <div class="btn-row" style="margin-top: 18px;">
+            <div class="btn btn-primary">Simpan</div>
+            <div class="btn btn-ghost">Batal</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Satu form, dua mode:</b> POST /products/new (judul "Produk baru") dan
+        POST /products/{id}/edit (judul "Ubah produk"). Stok sengaja tidak bisa
+        diedit langsung supaya semua perubahan stok punya jejak mutasi.
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

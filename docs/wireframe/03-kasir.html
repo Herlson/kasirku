@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-03 Kasir</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-03 · Kasir / POS</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span>Dashboard</span>
+      <span class="on">Kasir</span>
+      <span>Transaksi</span>
+      <span>Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Pemilik Warung <span class="badge">admin</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main>
+    <div class="grid g75">
+
+      <!-- katalog -->
+      <div>
+        <div class="head" style="margin-bottom: 10px;">
+          <h1 class="inline">Kasir</h1>
+          <div style="display: flex; gap: 6px;">
+            <div class="field ph" style="width: 200px; min-height: 27px; font-size: 11.5px;">Cari nama / SKU</div>
+            <div class="btn btn-sm">Cari</div>
+          </div>
+        </div>
+
+        <div class="grid gt" style="gap: 8px;">
+
+          <div class="card prod"><div class="card-body">
+            <div class="sku">MKN-001</div>
+            <div class="name">Indomie Goreng</div>
+            <div class="price">Rp 3.500</div>
+            <div><span class="badge">stok 37</span></div>
+            <div class="btn btn-sm btn-primary btn-block">Tambah</div>
+          </div></div>
+
+          <div class="card prod"><div class="card-body">
+            <div class="sku">MNM-002</div>
+            <div class="name">Teh Botol Sosro</div>
+            <div class="price">Rp 5.000</div>
+            <div><span class="badge">stok 22</span></div>
+            <div class="btn btn-sm btn-primary btn-block">Tambah</div>
+          </div></div>
+
+          <div class="card prod"><div class="card-body">
+            <div class="sku">MKN-003</div>
+            <div class="name">Roti Sobek Coklat</div>
+            <div class="price">Rp 12.000</div>
+            <div><span class="badge badge-warn">sisa 4</span></div>
+            <div class="btn btn-sm btn-primary btn-block">Tambah</div>
+          </div></div>
+
+          <div class="card prod"><div class="card-body">
+            <div class="sku">MNM-001</div>
+            <div class="name">Air Mineral Galon</div>
+            <div class="price">Rp 20.000</div>
+            <div><span class="badge badge-warn">sisa 2</span></div>
+            <div class="btn btn-sm btn-primary btn-block">Tambah</div>
+          </div></div>
+
+          <div class="card prod dim"><div class="card-body">
+            <div class="sku">RMT-004</div>
+            <div class="name">Beras 1 kg</div>
+            <div class="price">Rp 15.000</div>
+            <div><span class="badge badge-danger">habis</span></div>
+            <div class="btn btn-sm btn-disabled btn-block">Tambah</div>
+          </div></div>
+
+          <div class="card prod"><div class="card-body">
+            <div class="sku">MNM-003</div>
+            <div class="name">Kopi Kapal Api Sachet</div>
+            <div class="price">Rp 2.000</div>
+            <div><span class="badge">stok 78</span></div>
+            <div class="btn btn-sm btn-primary btn-block">Tambah</div>
+          </div></div>
+
+        </div>
+
+        <div class="note">
+          <b>Grid produk:</b> 3 kolom pada layar lebar, 2 kolom pada layar sedang.
+          Stok 0 → kartu diredupkan dan tombol nonaktif. Tombol "Tambah" mengirim
+          POST /pos/add lalu redirect balik (tidak ada re-submit saat refresh).
+        </div>
+      </div>
+
+      <!-- keranjang -->
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <span>Keranjang</span>
+            <span class="badge badge-dark">11 item</span>
+          </div>
+
+          <table class="wf">
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight: 600;">Indomie Goreng</div>
+                  <div style="font-size: 10.5px; color: #888;">Rp 3.500</div>
+                </td>
+                <td style="width: 92px;">
+                  <div style="display: flex; gap: 4px;">
+                    <div class="field" style="width: 44px; justify-content: center; padding: 2px;">3</div>
+                    <div class="btn btn-sm" style="padding: 2px 6px;">↻</div>
+                  </div>
+                </td>
+                <td class="num" style="font-size: 11.5px;">Rp 10.500</td>
+                <td class="num" style="width: 26px;">✕</td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: 600;">Roti Sobek Coklat</div>
+                  <div style="font-size: 10.5px; color: #888;">Rp 12.000</div>
+                  <div style="font-size: 10.5px; font-weight: 600;">! stok hanya 4</div>
+                </td>
+                <td style="width: 92px;">
+                  <div style="display: flex; gap: 4px;">
+                    <div class="field" style="width: 44px; justify-content: center; padding: 2px;">6</div>
+                    <div class="btn btn-sm" style="padding: 2px 6px;">↻</div>
+                  </div>
+                </td>
+                <td class="num" style="font-size: 11.5px;">Rp 72.000</td>
+                <td class="num" style="width: 26px;">✕</td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="font-weight: 600;">Kopi Kapal Api Sachet</div>
+                  <div style="font-size: 10.5px; color: #888;">Rp 2.000</div>
+                </td>
+                <td style="width: 92px;">
+                  <div style="display: flex; gap: 4px;">
+                    <div class="field" style="width: 44px; justify-content: center; padding: 2px;">2</div>
+                    <div class="btn btn-sm" style="padding: 2px 6px;">↻</div>
+                  </div>
+                </td>
+                <td class="num" style="font-size: 11.5px;">Rp 4.000</td>
+                <td class="num" style="width: 26px;">✕</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="card-foot">
+            <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 10px;">
+              <span>Subtotal</span>
+              <span>Rp 86.500</span>
+            </div>
+            <div class="btn btn-primary btn-block" style="margin-bottom: 6px;">Lanjut ke pembayaran</div>
+            <div class="btn btn-sm btn-ghost btn-block">Kosongkan keranjang</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Baris keranjang:</b> qty 0 lewat input ↻ = hapus baris. Bila qty
+          melebihi stok, muncul peringatan merah dan checkout ditolak server.
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

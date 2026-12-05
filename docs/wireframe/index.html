@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Wireframe KASIRKU — daftar layar</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 28px 48px; background: #f6f6f6; color: #222;
+    font: 14px/1.5 "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  header { max-width: 1180px; margin: 0 auto 26px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0; color: #666; font-size: 13px; max-width: 760px; }
+  .grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  figure { margin: 0; background: #fff; border: 1px solid #dcdcdc; border-radius: 4px; padding: 12px; }
+  figure a { display: block; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #eee; }
+  figcaption { margin-top: 9px; font-size: 12.5px; color: #444; }
+  figcaption b { display: block; font-size: 13px; margin-bottom: 2px; }
+  figcaption span { color: #777; }
+  footer { max-width: 1180px; margin: 28px auto 0; font-size: 12px; color: #777; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; background: #ececec; padding: 1px 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Wireframe low-fidelity — KASIRKU</h1>
+  <p>
+    Sembilan layar aplikasi kasir dalam bentuk hitam-putih tanpa gaya visual.
+    Semua kotak, tabel, dan tombol mengikuti tata letak aplikasi yang sudah
+    berjalan (grid 7/5 pada layar kasir, 4 kartu KPI, 2 kolom pada laporan).
+    Klik gambar untuk membuka berkas HTML-nya.
+  </p>
+</header>
+
+<div class="grid">
+
+  <figure>
+    <a href="01-login.html"><img src="png/01-login.png" alt="Wireframe halaman login"></a>
+    <figcaption><b>WF-01 · Login</b><span>Kartu terpusat, dua isian, tanpa navigasi.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="02-dashboard.html"><img src="png/02-dashboard.png" alt="Wireframe dashboard"></a>
+    <figcaption><b>WF-02 · Dashboard</b><span>4 kartu KPI, stok menipis, transaksi terakhir.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="03-kasir.html"><img src="png/03-kasir.png" alt="Wireframe layar kasir"></a>
+    <figcaption><b>WF-03 · Kasir (POS)</b><span>Katalog 3 kolom + keranjang 5/12 lebar layar.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="04-pembayaran.html"><img src="png/04-pembayaran.png" alt="Wireframe pembayaran"></a>
+    <figcaption><b>WF-04 · Pembayaran</b><span>Rincian, uang dibayar, metode, diskon.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="05-struk.html"><img src="png/05-struk.png" alt="Wireframe struk"></a>
+    <figcaption><b>WF-05 · Struk</b><span>Lebar 380 px, monospace, siap cetak.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="06-produk.html"><img src="png/06-produk.png" alt="Wireframe daftar produk"></a>
+    <figcaption><b>WF-06 · Produk</b><span>Tabel 8 kolom, aksi +stok/ubah/nonaktifkan.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="07-form-produk.html"><img src="png/07-form-produk.png" alt="Wireframe form produk"></a>
+    <figcaption><b>WF-07 · Form produk</b><span>Satu form untuk tambah dan ubah.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="08-transaksi.html"><img src="png/08-transaksi.png" alt="Wireframe daftar transaksi"></a>
+    <figcaption><b>WF-08 · Transaksi</b><span>Filter tanggal/status, baris void dicoret.</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="09-laporan.html"><img src="png/09-laporan.png" alt="Wireframe laporan harian"></a>
+    <figcaption><b>WF-09 · Laporan harian</b><span>4 KPI, produk terlaris, metode bayar, ekspor CSV.</span></figcaption>
+  </figure>
+
+</div>
+
+<footer>
+  Berkas sumber: <code>docs/wireframe/*.html</code> + <code>wireframe.css</code>.
+  Gambar: <code>docs/wireframe/png/*.png</code> (1280 px, hitam-putih).
+  Bangun ulang gambar: lihat <code>docs/wireframe/README.md</code>.
+</footer>
+
+</body>
+</html>

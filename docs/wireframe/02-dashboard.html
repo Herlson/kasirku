@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WF-02 Dashboard</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+  <span class="wf-label">WF-02 · Dashboard (admin)</span>
+
+  <div class="nav">
+    <span class="brand">KASIRKU</span>
+    <span class="menu">
+      <span class="on">Dashboard</span>
+      <span>Kasir</span>
+      <span>Transaksi</span>
+      <span>Produk</span>
+      <span>Laporan</span>
+    </span>
+    <span class="who">Pemilik Warung <span class="badge">admin</span></span>
+    <span class="btn btn-sm btn-ghost">Keluar</span>
+  </div>
+
+  <main>
+    <div class="head">
+      <h1 class="inline">Dashboard</h1>
+      <span class="meta">Sabtu, 5 Desember 2026</span>
+    </div>
+
+    <div class="grid g4" style="margin-bottom: 14px;">
+      <div class="card kpi"><div class="card-body">
+        <div class="label">Omzet hari ini</div>
+        <div class="value">Rp 113.350</div>
+      </div></div>
+      <div class="card kpi"><div class="card-body">
+        <div class="label">Transaksi hari ini</div>
+        <div class="value">4</div>
+      </div></div>
+      <div class="card kpi"><div class="card-body">
+        <div class="label">Item terjual</div>
+        <div class="value">22</div>
+      </div></div>
+      <div class="card kpi"><div class="card-body">
+        <div class="label">Produk aktif</div>
+        <div class="value">15</div>
+      </div></div>
+    </div>
+
+    <div class="grid g2">
+
+      <div class="card">
+        <div class="card-head"><span>Stok menipis (≤ 5)</span></div>
+        <table class="wf">
+          <thead>
+            <tr><th>SKU</th><th>Produk</th><th class="num">Stok</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono" style="font-size:11px;">RMT-005</td><td>Gas LPG 3 kg</td><td class="num"><span class="badge badge-warn">3 tabung</span></td></tr>
+            <tr><td class="mono" style="font-size:11px;">MNM-001</td><td>Air Mineral Galon</td><td class="num"><span class="badge badge-warn">2 galon</span></td></tr>
+            <tr><td class="mono" style="font-size:11px;">RMT-004</td><td>Beras 1 kg</td><td class="num"><span class="badge badge-danger">0 kg</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Transaksi terakhir</span></div>
+        <table class="wf">
+          <thead>
+            <tr><th>Invoice</th><th>Waktu</th><th class="num">Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="font-size:11px;">INV-20261205-0004</td>
+              <td style="font-size:11px;">05/12 14:22</td>
+              <td class="num">Rp 23.850</td>
+              <td><span class="badge badge-ok">lunas</span></td>
+            </tr>
+            <tr>
+              <td class="mono" style="font-size:11px;">INV-20261205-0003</td>
+              <td style="font-size:11px;">05/12 12:41</td>
+              <td class="num">Rp 43.000</td>
+              <td><span class="badge badge-ok">lunas</span></td>
+            </tr>
+            <tr>
+              <td class="mono" style="font-size:11px;">INV-20261205-0002</td>
+              <td style="font-size:11px;">05/12 11:05</td>
+              <td class="num">Rp 12.000</td>
+              <td><span class="badge badge-off">void</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <b>Catatan peran:</b> kartu "Omzet hari ini" hanya dirender untuk admin —
+      kasir melihat 3 kartu lain, kolom Produk/Laporan juga tidak muncul di navigasi.
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

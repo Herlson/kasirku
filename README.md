@@ -250,7 +250,7 @@ app/
   static/          # CSS, termasuk aturan cetak struk
 scripts/seed.py    # data demo
 tests/             # 120 pengujian pytest
-docs/              # user story, UML, laporan
+docs/              # user story, UML, wireframe, laporan
 ```
 
 ## Dokumentasi
@@ -259,6 +259,7 @@ docs/              # user story, UML, laporan
 |---|---|
 | [`docs/user-stories.md`](docs/user-stories.md) | 7 user story dengan kriteria penerimaan, rute, dan berkas uji |
 | [`docs/uml/`](docs/uml/) | ERD, class, use case, activity, dan sequence diagram (Mermaid) |
+| [`docs/wireframe/`](docs/wireframe/) | Wireframe low-fidelity 9 layar (HTML + PNG 1280 px) |
 | [`docs/laporan/`](docs/laporan/) | Laporan Bab 1-5 + daftar pustaka (Markdown) |
 | [`docs/laporan/kasirku-laporan.docx`](docs/laporan/kasirku-laporan.docx) | Laporan siap cetak (Word) |
 

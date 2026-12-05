@@ -1,0 +1,208 @@
+/* ---------------------------------------------------------------------------
+   Wireframe low-fidelity — KASIRKU
+   Aturan: hanya hitam-putih (tanpa warna sama sekali), tanpa ikon bergambar.
+   Tujuannya memperlihatkan tata letak dan hierarki, bukan mempercantik
+   tampilan; hasilnya tetap terbaca saat dicetak hitam-putih. Perbedaan status
+   dibawa oleh label teks + ketebalan garis, bukan oleh warna.
+   Ukuran kanvas 1280 px (lebar layar kasir) supaya sebanding dengan tangkapan
+   layar aplikasi asli di docs/laporan/images/.
+   --------------------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 24px 24px;
+  background: #fff;
+  color: #333;
+  font: 13.5px/1.5 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* --- bingkai halaman + label ---------------------------------------------- */
+
+.page {
+  position: relative;
+  width: 1232px;               /* 1280 - 2*24 padding */
+  min-height: 800px;           /* agar tiap frame terbaca sebagai satu layar */
+  margin: 0 auto;
+  border: 2px solid #333;
+  background: #fff;
+}
+
+.page > .wf-label {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font: 11px/1 ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
+  color: #777;
+  text-transform: uppercase;
+}
+
+/* --- navigasi -------------------------------------------------------------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 20px;
+  background: #f1f1f1;
+  border-bottom: 2px solid #333;
+}
+
+.nav .brand { font-weight: 700; letter-spacing: .5px; font-size: 14.5px; }
+.nav .menu { display: flex; gap: 20px; flex: 1; }
+.nav .menu span { font-size: 13.5px; color: #444; }
+.nav .menu .on { border-bottom: 2px solid #333; padding-bottom: 1px; font-weight: 600; }
+.nav .who { font-size: 13px; color: #555; }
+
+/* --- kerangka isi --------------------------------------------------------- */
+
+main { padding: 22px 22px 30px; }
+main.narrow { padding: 36px 22px 44px; }
+
+h1 { font-size: 20px; margin: 0 0 16px; }
+h1.inline { margin: 0; }
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.head .meta { font-size: 12.5px; color: #777; }
+
+.grid { display: grid; gap: 16px; align-items: start; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g75 { grid-template-columns: 7fr 5fr; }
+.g55 { grid-template-columns: 5fr 5fr; }
+.gt { grid-template-columns: repeat(3, 1fr); }
+
+/* --- kartu, tabel, tombol ------------------------------------------------- */
+
+.card { border: 1px solid #bcbcbc; border-radius: 3px; background: #fff; }
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 13px; font-size: 13.5px; font-weight: 600;
+  background: #f7f7f7; border-bottom: 1px solid #bcbcbc;
+}
+.card-body { padding: 14px; }
+.card-foot { padding: 13px; border-top: 1px solid #bcbcbc; }
+
+table.wf { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.wf th {
+  text-align: left; font-size: 11.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; color: #555;
+  background: #f4f4f4; border-bottom: 1px solid #ccc; padding: 9px 11px;
+}
+table.wf td { padding: 9px 11px; border-bottom: 1px solid #ececec; vertical-align: middle; }
+table.wf tr:last-child td { border-bottom: 0; }
+table.wf tfoot td { border-top: 1px solid #ccc; border-bottom: 0; font-weight: 600; background: #fafafa; }
+.num { text-align: right; }
+
+.btn {
+  display: inline-block; padding: 7px 14px; font-size: 13px;
+  border: 1px solid #333; border-radius: 3px; background: #fff; color: #333;
+  text-align: center; white-space: nowrap;
+}
+.btn-primary { background: #333; color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-block { display: block; width: 100%; }
+.btn-ghost { border-color: #999; color: #666; }
+.btn-disabled { border-color: #ccc; color: #aaa; background: #f7f7f7; }
+.btn-row { display: flex; gap: 8px; }
+
+/* --- badge ----------------------------------------------------------------- */
+
+.badge {
+  display: inline-block; padding: 1px 8px; font-size: 11px; line-height: 17px;
+  border: 1px solid #bbb; border-radius: 9px; background: #fff; color: #444;
+  white-space: nowrap;
+}
+.badge-dark { background: #333; color: #fff; border-color: #333; }
+.badge-ok { background: #fff; border-color: #999; }
+.badge-warn { background: #e2e2e2; border-color: #8a8a8a; }
+.badge-danger { background: #fff; border: 2px solid #333; font-weight: 700; padding: 0 6px; }
+.badge-off { background: #e4e4e4; border-color: #b5b5b5; color: #6f6f6f; }
+
+/* kotak galat / peringatan: dibedakan lewat garis, bukan warna */
+.alert-err {
+  border: 2px solid #333; background: #fff; color: #333; font-weight: 600;
+  padding: 6px 9px; border-radius: 3px; font-size: 12px; margin-bottom: 12px;
+}
+.alert-warn {
+  border: 1px dashed #333; background: #f6f6f6; color: #333;
+  padding: 6px 9px; border-radius: 3px; font-size: 12px; margin-bottom: 12px;
+}
+
+/* --- form ------------------------------------------------------------------ */
+
+.field {
+  border: 1px solid #bbb; border-radius: 3px; background: #fff;
+  padding: 8px 10px; font-size: 13px; color: #333; min-height: 38px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.field.ph { color: #aaa; }
+.field.sel::after { content: "▾"; color: #888; font-size: 10px; }
+.field.mono { font-family: ui-monospace, Consolas, monospace; }
+.field.right { justify-content: flex-end; }
+.lbl { display: block; font-size: 11.5px; color: #555; margin-bottom: 4px; }
+.help { font-size: 11.5px; color: #777; margin: 9px 0 0; }
+
+/* --- placeholder gambar / ikon -------------------------------------------- */
+
+.ph-img {
+  border: 1px solid #bcbcbc;
+  background: repeating-linear-gradient(45deg, #f0f0f0 0 5px, #fafafa 5px 10px);
+  color: #999; font-size: 10px; letter-spacing: .06em;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* --- kotak catatan (bukan bagian UI, penanda perilaku) --------------------- */
+
+.note {
+  margin-top: 14px; padding: 8px 11px;
+  border: 1px dashed #a8a8a8; border-left: 3px solid #a8a8a8;
+  background: #fbfbfb; color: #666;
+  font: 11.5px/1.45 ui-monospace, Consolas, monospace;
+}
+.note b { color: #444; }
+
+/* --- potongan khusus ------------------------------------------------------- */
+
+.kpi .card-body { padding: 10px 11px; }
+.kpi .label {
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: #777; margin-bottom: 6px;
+}
+.kpi .value { font-size: 23px; font-weight: 600; line-height: 1.1; }
+.kpi .sub { font-size: 11px; color: #888; margin-top: 5px; }
+
+/* kartu produk di layar kasir */
+.prod .card-body { padding: 11px; display: flex; flex-direction: column; gap: 4px; }
+.prod .sku { font-size: 11px; color: #888; font-family: ui-monospace, Consolas, monospace; }
+.prod .name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.prod .price { font-size: 13px; }
+.prod .btn { margin-top: 8px; }
+.prod.dim { opacity: .55; }
+
+/* struk */
+.receipt {
+  width: 380px; margin: 0 auto; padding: 12px;
+  border: 1px solid #bcbcbc;
+  font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
+}
+.receipt .ctr { text-align: center; }
+.receipt .rule { border-top: 1px dashed #555; margin: 7px 0; }
+.receipt table { width: 100%; border-collapse: collapse; }
+.receipt td { padding: 1px 0; vertical-align: top; }
+
+/* baris aksi di dalam tabel */
+.act { display: inline-flex; gap: 6px; align-items: center; }
+.act .link { font-size: 11px; color: #333; text-decoration: underline; }
+.act .danger { font-weight: 700; }
+
+/* status baris void */
+.void-row td { color: #999; text-decoration: line-through; }
