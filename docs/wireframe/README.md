@@ -44,9 +44,24 @@ docs/wireframe/
   index.html          # halaman daftar semua layar (buka ini lebih dulu)
   wireframe.css       # satu lembar gaya hitam-putih untuk semua layar
   01-login.html ... 09-laporan.html
+  wireframe-kasirku.pdf    # sampul + 9 layar, siap dibaca/dicetak (A4 landscape)
   png/                # hasil render 1280 px, untuk disisipkan ke laporan
+  png/00-cover.png         # sampul PDF
   png/00-semua-layar.png   # ringkasan 9 layar dalam satu gambar
 ```
+
+Untuk pemakai yang tidak mau berurusan dengan berkas HTML, arahkan saja ke
+`wireframe-kasirku.pdf` — cukup klik dua kali, langsung terbaca.
+
+## Membangun ulang PDF
+
+```bash
+~/.venvs/docx-tools/bin/python .hermes/tools/build_wireframe_pdf.py
+```
+
+Sampul PDF dibuat dari `.hermes/tools/cover-wireframe.html` (alat lokal, tidak
+ikut di repositori). Halaman ringkasan `00-semua-layar.png` sengaja tidak
+dimasukkan ke PDF: rasionya 1:2 sehingga tercetak sebagai lembar 60 cm.
 
 ## Membangun ulang gambar PNG
 
