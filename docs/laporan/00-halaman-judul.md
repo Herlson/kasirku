@@ -6,9 +6,9 @@ KASIRKU: APLIKASI KASIR (POINT OF SALE) UNTUK WARUNG BERBASIS WEB
 
 Disusun oleh:
 
-Nama: ..................................................
+Nama: Herli Dapitson
 
-NIM: ..................................................
+NIM: 23554010018
 
 Kelas: ..................................................
 
