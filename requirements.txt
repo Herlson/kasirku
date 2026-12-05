@@ -31,6 +31,9 @@ truststore==0.10.5
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 uvicorn==0.54.0
-uvloop==0.23.0
+# uvloop is a POSIX-only event loop; on Windows the install fails outright.
+# uvicorn[standard] pulls it in on Linux/macOS and silently skips it on Windows,
+# so this marker keeps a frozen file usable on all three platforms.
+uvloop==0.23.0 ; sys_platform != "win32"
 watchfiles==1.3.0
 websockets==17.4

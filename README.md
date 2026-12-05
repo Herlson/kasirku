@@ -7,9 +7,15 @@ terlaris) dengan ekspor CSV.
 
 Dibuat sebagai proyek mata kuliah Rekayasa Perangkat Lunak.
 
+**Tidak paham pemrograman?** Baca dulu
+[`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md) (atau versi Word:
+[`docs/PANDUAN-PENGGUNA.docx`](docs/PANDUAN-PENGGUNA.docx)). Panduan itu ditulis
+tanpa istilah teknis: cukup klik dua kali berkas `.bat`.
+
 ## Daftar isi
 
 - [Fitur](#fitur)
+- [Cara tercepat (tanpa terminal)](#cara-tercepat-tanpa-terminal)
 - [Persyaratan](#persyaratan)
 - [Instalasi](#instalasi)
 - [Konfigurasi](#konfigurasi)
@@ -38,7 +44,7 @@ Dibuat sebagai proyek mata kuliah Rekayasa Perangkat Lunak.
 
 | Kebutuhan | Versi | Catatan |
 |---|---|---|
-| Python | 3.11 – 3.13 | **3.14 belum didukung** — sebagian dependensi belum kompatibel |
+| Python | 3.11 – 3.14 | diuji di 3.13 dan 3.14 (Linux & Windows) |
 | pip | terbaru | ikut terpasang bersama Python |
 | Git | 2.x | untuk mengkloning repositori |
 | uv | opsional | mempercepat pembuatan venv dan instalasi |
@@ -52,14 +58,28 @@ Cek versi Python Anda:
 python3 --version
 ```
 
-Jika keluarannya `3.14` atau lebih baru, gunakan Python 3.13. Cara termudah
-tanpa mengubah Python sistem:
+Python 3.14 sudah diuji dan lulus seluruh 120 pengujian, jadi versi terbaru
+dari python.org aman dipakai. Kalau Anda ingin versi tertentu tanpa mengubah
+Python sistem, `uv` bisa memasangnya (`uv python install 3.13`).
 
-```bash
-# pasang uv lebih dulu
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv python install 3.13
-```
+> Catatan Windows: `requirements.txt` memberi penanda `sys_platform != "win32"`
+> pada `uvloop` karena pustaka itu hanya untuk Linux/macOS. Tanpa penanda
+> tersebut, `pip install` di Windows gagal saat membangun `uvloop`.
+
+## Cara tercepat (tanpa terminal)
+
+Untuk pemakai Windows yang tidak ingin menyentuh terminal, tersedia tiga berkas
+yang cukup diklik dua kali:
+
+| Berkas | Kegunaan |
+|---|---|
+| `JALANKAN-APLIKASI.bat` | Menyiapkan bahan pada pemakaian pertama, mengisi data demo, membuka browser, lalu menjalankan aplikasi |
+| `JALANKAN-TES.bat` | Menjalankan 120 pemeriksaan otomatis dan menerjemahkan hasilnya ke bahasa awam |
+| `BUKA-PANDUAN.bat` | Membuka panduan pemakaian (Word) |
+
+Keduanya membuat `.venv` sendiri bila belum ada, jadi tidak perlu menyiapkan
+apa pun selain Python. Jendela hitam yang muncul adalah proses servernya —
+menutup jendela itu menghentikan aplikasi.
 
 ## Instalasi
 
@@ -257,9 +277,10 @@ docs/              # user story, UML, wireframe, laporan
 
 | Berkas | Isi |
 |---|---|
+| [`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md) | Panduan pemakaian bahasa awam (.docx tersedia) |
 | [`docs/user-stories.md`](docs/user-stories.md) | 7 user story dengan kriteria penerimaan, rute, dan berkas uji |
 | [`docs/uml/`](docs/uml/) | ERD, class, use case, activity, dan sequence diagram (Mermaid) |
-| [`docs/wireframe/`](docs/wireframe/) | Wireframe low-fidelity 9 layar (HTML + PNG 1280 px) |
+| [`docs/wireframe/`](docs/wireframe/) | Wireframe low-fidelity 9 layar (HTML + PNG 1280 px + PDF) |
 | [`docs/laporan/`](docs/laporan/) | Laporan Bab 1-5 + daftar pustaka (Markdown) |
 | [`docs/laporan/kasirku-laporan.docx`](docs/laporan/kasirku-laporan.docx) | Laporan siap cetak (Word) |
 
