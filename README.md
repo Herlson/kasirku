@@ -89,7 +89,7 @@ Semua perintah dijalankan dari **direktori akar proyek** (folder yang berisi
 ### 1. Kloning repositori
 
 ```bash
-git clone <URL-REPOSITORI-ANDA> kasirku
+git clone https://github.com/Herlson/kasirku.git kasirku
 cd kasirku
 ```
 
